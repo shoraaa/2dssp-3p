@@ -1,0 +1,39 @@
+train:   0%|                                                                | 0/100 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+train:   0%|                                                                | 0/100 [00:01<?, ?it/s]
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 111, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<20 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 122, in train_reinforce
+    logps, rewards, final_m, steps, ent_sum, build_batch_time, model_inference_time, env_step_time = rollout_episode(
+                                                                                                     ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        overlap_bonus_coef=overlap_bonus_coef,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/evaluation.py", line 336, in rollout_episode
+    logits3 = model.forward_phase3(
+        batch3.occ, batch3.tiles_left, batch3.tiles_left_mask,
+    ...<2 lines>...
+        batch3.offset_feats, batch3.offset_mask
+    )
+  File "/workspace/ttdat/2dssp-3p/net.py", line 236, in forward_phase3
+    logits = torch.einsum('bd,bod->bo', q, keys)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/functional.py", line 373, in einsum
+    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+RuntimeError: einsum(): the number of subscripts in the equation (2) does not match the number of dimensions (3) for operand 0 and no ellipsis was given

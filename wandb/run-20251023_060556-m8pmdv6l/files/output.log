@@ -1,0 +1,180 @@
+train:   0%|                                                                | 0/200 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+[Detailed Rollout Timing - First Episode]
+  Total steps: 29
+  Phase 1 build:     0.013s (0.0004s/step)
+  Phase 1 inference: 0.322s (0.0111s/step)
+  Phase 2 build:     0.053s (0.0018s/step)
+  Phase 2 inference: 0.267s (0.0092s/step)
+  Phase 3 build:     0.011s (0.0004s/step)
+  Phase 3 inference: 0.251s (0.0087s/step)
+  Env step:          0.001s (0.0000s/step)
+
+[Epoch 1 Diagnostics]
+  Return: -5.8914 (baseline: -5.8914)
+  Advantage: mean=4.0206, std=1.6607
+  Policy loss: -5182.4673
+  Total loss: 5169.6230
+  Entropy: 5.5362
+  Steps: 29.0, m: 8.4
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time: 14.521s
+  Tile embedding:   0.406s (2.8%)
+  Build batches:    0.574s (4.0%)
+  Model inference:  6.625s (45.6%)
+  Env step:         0.007s (0.1%)
+  Gradient update:  6.829s (47.0%)
+  Other/overhead:   0.080s (0.6%)
+  Per episode avg:  1.815s
+  Per step avg:     0.063s
+/workspace/ttdat/2dssp-3p/training.py:204: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  tbar.set_postfix_str(f"R0={batch_avg_return:.3f} m={mean_m:.0f} steps={mean_steps:.1f} loss={float(loss):.3f}")
+train:   1%|▏               | 2/200 [00:27<45:10, 13.69s/it, R0=-6.664 m=9 steps=29.0 loss=4649.321]
+
+[Epoch 2 Diagnostics]
+  Return: -6.6636 (baseline: -5.9686)
+  Advantage: mean=3.7168, std=1.7915
+  Policy loss: -4661.8896
+  Total loss: 4649.3213
+  Entropy: 5.4174
+  Steps: 29.0, m: 9.2
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time: 13.077s
+  Tile embedding:   0.010s (0.1%)
+  Build batches:    0.536s (4.1%)
+  Model inference:  5.634s (43.1%)
+  Env step:         0.007s (0.1%)
+  Gradient update:  6.833s (52.2%)
+  Other/overhead:   0.057s (0.4%)
+  Per episode avg:  1.635s
+  Per step avg:     0.056s
+
+[Epoch 3 Diagnostics]
+  Return: -6.3186 (baseline: -6.0036)
+  Advantage: mean=3.8670, std=1.7748
+  Policy loss: -4922.6748
+  Total loss: 4910.0693
+  Entropy: 5.4335
+  Steps: 29.0, m: 8.9
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time: 12.683s
+  Tile embedding:   0.011s (0.1%)
+  Build batches:    0.544s (4.3%)
+  Model inference:  5.462s (43.1%)
+  Env step:         0.007s (0.1%)
+  Gradient update:  6.599s (52.0%)
+  Other/overhead:   0.059s (0.5%)
+  Per episode avg:  1.585s
+  Per step avg:     0.055s
+
+[Epoch 10 Diagnostics]
+  Return: -6.1192 (baseline: -6.1605)
+  Advantage: mean=4.2054, std=1.7837
+  Policy loss: -5337.5503
+  Total loss: 5324.9204
+  Entropy: 5.4440
+  Steps: 29.0, m: 8.6
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time: 12.681s
+  Tile embedding:   0.011s (0.1%)
+  Build batches:    0.533s (4.2%)
+  Model inference:  5.416s (42.7%)
+  Env step:         0.007s (0.1%)
+  Gradient update:  6.657s (52.5%)
+  Other/overhead:   0.058s (0.5%)
+  Per episode avg:  1.585s
+  Per step avg:     0.055s
+  output = torch._nested_tensor_from_mask(
+
+[val @ epoch 10] m_mean=9.75 steps_mean=29.0 (N=16)
+train:  14%|██▏            | 29/200 [06:32<35:23, 12.42s/it, R0=-6.538 m=8 steps=25.4 loss=4509.419]
+
+[Epoch 20 Diagnostics]
+  Return: -6.2291 (baseline: -6.3541)
+  Advantage: mean=4.3429, std=1.7122
+  Policy loss: -5548.9463
+  Total loss: 5536.3130
+  Entropy: 5.4455
+  Steps: 29.0, m: 8.8
+
+[Timing Breakdown @ epoch 20]
+  Total epoch time: 12.727s
+  Tile embedding:   0.010s (0.1%)
+  Build batches:    0.520s (4.1%)
+  Model inference:  5.300s (41.6%)
+  Env step:         0.007s (0.1%)
+  Gradient update:  6.830s (53.7%)
+  Other/overhead:   0.058s (0.5%)
+  Per episode avg:  1.591s
+  Per step avg:     0.055s
+
+[val @ epoch 20] m_mean=9.94 steps_mean=29.0 (N=16)
+
+[Epoch 30 Diagnostics]
+  Return: -7.2507 (baseline: -6.3988)
+  Advantage: mean=3.9960, std=1.9271
+  Policy loss: -5130.9395
+  Total loss: 5118.2139
+  Entropy: 5.4852
+  Steps: 29.0, m: 9.9
+
+[Timing Breakdown @ epoch 30]
+  Total epoch time: 12.375s
+  Tile embedding:   0.010s (0.1%)
+  Build batches:    0.513s (4.1%)
+  Model inference:  5.446s (44.0%)
+  Env step:         0.007s (0.1%)
+  Gradient update:  6.341s (51.2%)
+  Other/overhead:   0.056s (0.5%)
+  Per episode avg:  1.547s
+  Per step avg:     0.053s
+
+[val @ epoch 30] m_mean=8.50 steps_mean=29.0 (N=16)
+
+[Epoch 40 Diagnostics]
+  Return: -6.7299 (baseline: -6.4067)
+  Advantage: mean=3.9502, std=1.8549
+  Policy loss: -5058.7412
+  Total loss: 5045.9785
+  Entropy: 5.5012
+  Steps: 29.0, m: 9.4
+
+[Timing Breakdown @ epoch 40]
+  Total epoch time: 12.415s
+  Tile embedding:   0.011s (0.1%)
+  Build batches:    0.502s (4.0%)
+  Model inference:  5.113s (41.2%)
+  Env step:         0.007s (0.1%)
+  Gradient update:  6.726s (54.2%)
+  Other/overhead:   0.056s (0.4%)
+  Per episode avg:  1.552s
+  Per step avg:     0.054s
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 111, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<20 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 247, in train_reinforce
+    m, used_steps = evaluate_instance(model, venv, vemb, device, temperature=0.7, greedy=True)
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/evaluation.py", line 207, in evaluate_instance
+    assert env.done
+           ^^^^^^^^
+AssertionError

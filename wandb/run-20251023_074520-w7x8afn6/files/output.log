@@ -1,0 +1,130 @@
+train:   0%|                                                                | 0/100 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+[Detailed Rollout Timing - First Episode]
+  Total steps: 29
+  Phase 1 build:     0.015s (0.0005s/step)
+  Phase 1 inference: 0.210s (0.0072s/step)
+  Phase 2 build:     0.201s (0.0069s/step)
+  Phase 2 inference: 0.079s (0.0027s/step)
+  Phase 3 build:     0.021s (0.0007s/step)
+  Phase 3 inference: 0.083s (0.0028s/step)
+  Env step:          0.001s (0.0000s/step)
+
+[Epoch 1 Diagnostics]
+  Return: -191.6765 (EMA: -191.6765)
+  Temperature: 1.4925
+  Advantage: mean=-0.0000, std=0.9837
+  Policy loss: -0.0619
+  Value loss:  7266.1914
+  Total loss:  3633.0149
+  Entropy/term: 1.8836
+  Steps: 29.0, m: 30.2
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time: 17.653s
+  Tile embedding:   0.868s (4.9%)
+  Build batches:    3.687s (20.9%)
+  Model inference:  5.577s (31.6%)
+  Env step:         0.016s (0.1%)
+  Gradient update:  7.387s (41.8%)
+  Other/overhead:   0.117s (0.7%)
+  Per episode avg:  1.103s
+  Per step avg:     0.038s
+/workspace/ttdat/2dssp-3p/training.py:220: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:   2%|     | 2/100 [00:32<25:51, 15.83s/it, R0=-190.886 m=30 steps=29.0 loss=3405.915 H=1.893]
+
+[Epoch 2 Diagnostics]
+  Return: -190.8859 (EMA: -191.5975)
+  Temperature: 1.4850
+  Advantage: mean=-0.0000, std=0.9837
+  Policy loss: -0.0990
+  Value loss:  6812.0659
+  Total loss:  3405.9148
+  Entropy/term: 1.8932
+  Steps: 29.0, m: 30.1
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time: 14.517s
+  Tile embedding:   0.031s (0.2%)
+  Build batches:    3.658s (25.2%)
+  Model inference:  4.625s (31.9%)
+  Env step:         0.016s (0.1%)
+  Gradient update:  6.090s (41.9%)
+  Other/overhead:   0.098s (0.7%)
+  Per episode avg:  0.907s
+  Per step avg:     0.031s
+
+[Epoch 3 Diagnostics]
+  Return: -192.1636 (EMA: -191.6541)
+  Temperature: 1.4776
+  Advantage: mean=0.0000, std=0.9837
+  Policy loss: -0.0618
+  Value loss:  7446.6616
+  Total loss:  3723.2505
+  Entropy/term: 1.8651
+  Steps: 29.0, m: 30.6
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time: 14.155s
+  Tile embedding:   0.031s (0.2%)
+  Build batches:    3.693s (26.1%)
+  Model inference:  4.387s (31.0%)
+  Env step:         0.015s (0.1%)
+  Gradient update:  5.931s (41.9%)
+  Other/overhead:   0.098s (0.7%)
+  Per episode avg:  0.885s
+  Per step avg:     0.031s
+
+[Epoch 10 Diagnostics]
+  Return: -171.9647 (EMA: -187.0319)
+  Temperature: 1.4267
+  Advantage: mean=-0.0000, std=0.9837
+  Policy loss: -0.0719
+  Value loss:  5479.7588
+  Total loss:  2739.7893
+  Entropy/term: 1.8220
+  Steps: 29.0, m: 28.7
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time: 13.446s
+  Tile embedding:   0.027s (0.2%)
+  Build batches:    3.407s (25.3%)
+  Model inference:  3.839s (28.6%)
+  Env step:         0.022s (0.2%)
+  Gradient update:  6.059s (45.1%)
+  Other/overhead:   0.091s (0.7%)
+  Per episode avg:  0.840s
+  Per step avg:     0.029s
+
+[val @ epoch 10] m_mean=50.78 steps_mean=29.0 (N=32)
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 111, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<20 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 106, in train_reinforce
+     build_batch_time, model_inference_time, env_step_time) = rollout_episode(
+                                                              ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        overlap_bonus_coef=overlap_bonus_coef,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/evaluation.py", line 310, in rollout_episode
+    batch2 = build_phase2_batch_from_cache(env, cache, tile_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: No feasible pivots for tile 16 at step 0

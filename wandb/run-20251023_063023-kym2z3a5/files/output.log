@@ -1,0 +1,271 @@
+train:   0%|                                                                | 0/100 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+[Detailed Rollout Timing - First Episode]
+  Total steps: 9
+  Phase 1 build:     0.004s (0.0004s/step)
+  Phase 1 inference: 0.088s (0.0097s/step)
+  Phase 2 build:     0.019s (0.0021s/step)
+  Phase 2 inference: 0.024s (0.0027s/step)
+  Phase 3 build:     0.007s (0.0007s/step)
+  Phase 3 inference: 0.026s (0.0029s/step)
+  Env step:          0.000s (0.0000s/step)
+
+[Epoch 1 Diagnostics]
+  Return: -14.0025 (baseline: -14.0025)
+  Advantage: mean=7.6135, std=4.7723
+  Policy loss: -4167.8999
+  Total loss: 28.9051
+  Entropy: 3.8631
+  Steps: 9.0, m: 18.4
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time: 6.152s
+  Tile embedding:   0.876s (14.2%)
+  Build batches:    0.493s (8.0%)
+  Model inference:  2.045s (33.2%)
+  Env step:         0.005s (0.1%)
+  Gradient update:  2.678s (43.5%)
+  Other/overhead:   0.056s (0.9%)
+  Per episode avg:  0.384s
+  Per step avg:     0.043s
+/workspace/ttdat/2dssp-3p/training.py:213: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  tbar.set_postfix_str(f"R0={batch_avg_return:.3f} m={mean_m:.0f} steps={mean_steps:.1f} loss={float(loss):.3f}")
+train:   2%|▎                | 2/100 [00:10<07:57,  4.87s/it, R0=-12.744 m=17 steps=9.0 loss=30.567]
+
+[Epoch 2 Diagnostics]
+  Return: -12.7445 (baseline: -13.8767)
+  Advantage: mean=8.2324, std=4.0343
+  Policy loss: -4407.0952
+  Total loss: 30.5669
+  Entropy: 3.7926
+  Steps: 9.0, m: 17.1
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time: 3.952s
+  Tile embedding:   0.022s (0.6%)
+  Build batches:    0.476s (12.1%)
+  Model inference:  1.533s (38.8%)
+  Env step:         0.005s (0.1%)
+  Gradient update:  1.881s (47.6%)
+  Other/overhead:   0.034s (0.9%)
+  Per episode avg:  0.247s
+  Per step avg:     0.027s
+
+[Epoch 3 Diagnostics]
+  Return: -12.4439 (baseline: -13.7334)
+  Advantage: mean=8.2549, std=3.9132
+  Policy loss: -4119.9766
+  Total loss: 28.5747
+  Entropy: 3.6266
+  Steps: 9.0, m: 16.8
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time: 3.489s
+  Tile embedding:   0.022s (0.6%)
+  Build batches:    0.469s (13.4%)
+  Model inference:  1.244s (35.7%)
+  Env step:         0.004s (0.1%)
+  Gradient update:  1.716s (49.2%)
+  Other/overhead:   0.033s (0.9%)
+  Per episode avg:  0.218s
+  Per step avg:     0.024s
+
+[Epoch 10 Diagnostics]
+  Return: -12.6404 (baseline: -13.1715)
+  Advantage: mean=7.7715, std=4.4104
+  Policy loss: -3482.0132
+  Total loss: 24.1492
+  Entropy: 3.1483
+  Steps: 9.0, m: 17.0
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time: 3.547s
+  Tile embedding:   0.022s (0.6%)
+  Build batches:    0.473s (13.3%)
+  Model inference:  1.236s (34.9%)
+  Env step:         0.005s (0.1%)
+  Gradient update:  1.776s (50.1%)
+  Other/overhead:   0.034s (1.0%)
+  Per episode avg:  0.222s
+  Per step avg:     0.025s
+
+[val @ epoch 10] m_mean=19.69 steps_mean=9.0 (N=16)
+
+[Epoch 20 Diagnostics]
+  Return: -12.6175 (baseline: -12.7489)
+  Advantage: mean=7.0966, std=4.0702
+  Policy loss: -3004.0344
+  Total loss: 20.8317
+  Entropy: 2.9660
+  Steps: 9.0, m: 17.0
+
+[Timing Breakdown @ epoch 20]
+  Total epoch time: 3.390s
+  Tile embedding:   0.025s (0.7%)
+  Build batches:    0.459s (13.6%)
+  Model inference:  1.184s (34.9%)
+  Env step:         0.005s (0.1%)
+  Gradient update:  1.684s (49.7%)
+  Other/overhead:   0.034s (1.0%)
+  Per episode avg:  0.212s
+  Per step avg:     0.024s
+
+[val @ epoch 20] m_mean=21.06 steps_mean=9.0 (N=16)
+
+[Epoch 30 Diagnostics]
+  Return: -12.5181 (baseline: -12.7431)
+  Advantage: mean=7.3868, std=4.1347
+  Policy loss: -2983.2397
+  Total loss: 20.6885
+  Entropy: 2.8438
+  Steps: 9.0, m: 16.9
+
+[Timing Breakdown @ epoch 30]
+  Total epoch time: 3.472s
+  Tile embedding:   0.022s (0.6%)
+  Build batches:    0.479s (13.8%)
+  Model inference:  1.182s (34.0%)
+  Env step:         0.005s (0.1%)
+  Gradient update:  1.749s (50.4%)
+  Other/overhead:   0.034s (1.0%)
+  Per episode avg:  0.217s
+  Per step avg:     0.024s
+
+[val @ epoch 30] m_mean=20.25 steps_mean=9.0 (N=16)
+
+[Epoch 40 Diagnostics]
+  Return: -12.4974 (baseline: -12.5496)
+  Advantage: mean=6.9657, std=4.1401
+  Policy loss: -2810.8796
+  Total loss: 19.4919
+  Entropy: 2.8061
+  Steps: 9.0, m: 16.9
+
+[Timing Breakdown @ epoch 40]
+  Total epoch time: 3.474s
+  Tile embedding:   0.028s (0.8%)
+  Build batches:    0.482s (13.9%)
+  Model inference:  1.214s (35.0%)
+  Env step:         0.005s (0.1%)
+  Gradient update:  1.710s (49.2%)
+  Other/overhead:   0.035s (1.0%)
+  Per episode avg:  0.217s
+  Per step avg:     0.024s
+
+[val @ epoch 40] m_mean=19.31 steps_mean=9.0 (N=16)
+
+[Epoch 50 Diagnostics]
+  Return: -13.3214 (baseline: -12.6870)
+  Advantage: mean=6.4448, std=4.1766
+  Policy loss: -2609.0422
+  Total loss: 18.0898
+  Entropy: 2.8584
+  Steps: 9.0, m: 17.8
+
+[Timing Breakdown @ epoch 50]
+  Total epoch time: 3.348s
+  Tile embedding:   0.025s (0.7%)
+  Build batches:    0.462s (13.8%)
+  Model inference:  1.180s (35.3%)
+  Env step:         0.005s (0.1%)
+  Gradient update:  1.642s (49.1%)
+  Other/overhead:   0.034s (1.0%)
+  Per episode avg:  0.209s
+  Per step avg:     0.023s
+
+[val @ epoch 50] m_mean=19.19 steps_mean=9.0 (N=16)
+
+[Epoch 60 Diagnostics]
+  Return: -12.7848 (baseline: -12.6861)
+  Advantage: mean=6.7913, std=4.0776
+  Policy loss: -2735.7720
+  Total loss: 18.9706
+  Entropy: 2.7864
+  Steps: 9.0, m: 17.2
+
+[Timing Breakdown @ epoch 60]
+  Total epoch time: 3.502s
+  Tile embedding:   0.023s (0.6%)
+  Build batches:    0.497s (14.2%)
+  Model inference:  1.224s (35.0%)
+  Env step:         0.005s (0.1%)
+  Gradient update:  1.718s (49.1%)
+  Other/overhead:   0.035s (1.0%)
+  Per episode avg:  0.219s
+  Per step avg:     0.024s
+
+[val @ epoch 60] m_mean=20.06 steps_mean=9.0 (N=16)
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 111, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<20 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 122, in train_reinforce
+    logps, rewards, final_m, steps, ent_sum, build_batch_time, model_inference_time, env_step_time = rollout_episode(
+                                                                                                     ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        overlap_bonus_coef=overlap_bonus_coef,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/evaluation.py", line 336, in rollout_episode
+    logits3 = model.forward_phase3(
+        batch3.occ, batch3.tiles_left, batch3.tiles_left_mask,
+    ...<2 lines>...
+        batch3.offset_feats, batch3.offset_mask
+    )
+  File "/workspace/ttdat/2dssp-3p/net.py", line 231, in forward_phase3
+    state = self.encode_state(occ, tiles_left, tiles_left_mask, tiles_placed, tiles_placed_mask)
+  File "/workspace/ttdat/2dssp-3p/net.py", line 165, in encode_state
+    e_r = self.raster(occ)                                     # (B, d)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/net.py", line 53, in forward
+    x = self.net(occ)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/container.py", line 250, in forward
+    input = module(input)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/net.py", line 29, in forward
+    return self.conv(x)
+           ~~~~~~~~~^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/container.py", line 250, in forward
+    input = module(input)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/conv.py", line 547, in forward
+    def forward(self, input: Tensor) -> Tensor:
+
+KeyboardInterrupt

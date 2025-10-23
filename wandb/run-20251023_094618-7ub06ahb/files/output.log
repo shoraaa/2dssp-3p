@@ -1,0 +1,122 @@
+
+[Precompute] Generating datasets...
+[Precompute] Complete!
+  Train dataset: 1024 instances in 0.58s (0.6ms/instance)
+  Val dataset:   32 instances in 0.01s (0.3ms/instance)
+  Total precompute time: 0.59s
+train:   0%|                                                                | 0/209 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+
+[Epoch 1 Diagnostics]
+  Return: -30.2344 (EMA: -30.2344)
+  Temperature: 1.4925
+  Advantage: mean=-7.1422, std=5.4191
+  Policy loss: -10.4617
+  Value loss:  2330.5183
+  Total loss:  1154.7748
+  Entropy/term: 2.2754
+  m: 34.2
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time:  59.309s
+  Model inference:   19.229s (32.4%)
+  Gradient update:   24.976s (42.1%)
+  Overhead (rest):   15.104s (25.5%)
+  Per episode avg:   0.927s
+/workspace/ttdat/2dssp-3p/training.py:230: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:   1%|▏              | 2/209 [01:59<3:26:31, 59.86s/it, R0=-29.891 m=34 loss=1116.915 H=2.275]
+
+[Epoch 2 Diagnostics]
+  Return: -29.8906 (EMA: -30.2000)
+  Temperature: 1.4850
+  Advantage: mean=-7.1560, std=5.1495
+  Policy loss: -9.8736
+  Value loss:  2253.6233
+  Total loss:  1116.9154
+  Entropy/term: 2.2749
+  m: 33.9
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time:  54.243s
+  Model inference:   16.731s (30.8%)
+  Gradient update:   23.203s (42.8%)
+  Overhead (rest):   14.309s (26.4%)
+  Per episode avg:   0.848s
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 137, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 108, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<19 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 119, in train_reinforce
+     ent_sum, ent_den, model_inference_time) = rollout_episode(
+                                               ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        overlap_bonus_coef=overlap_bonus_coef,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/evaluation.py", line 289, in rollout_episode
+    logits2 = model.forward_phase2(
+        batch2.occ, batch2.tiles_left, batch2.tiles_left_mask,
+        batch2.tiles_placed, batch2.tiles_placed_mask,
+        tile_idx_tensor, batch2.pivot_feats, batch2.pivot_mask
+    )
+  File "/workspace/ttdat/2dssp-3p/net.py", line 207, in forward_phase2
+    state = self.encode_state(occ, tiles_left, tiles_left_mask, tiles_placed, tiles_placed_mask)
+  File "/workspace/ttdat/2dssp-3p/net.py", line 166, in encode_state
+    e_r = self.raster(occ)                                     # (B, d)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/net.py", line 53, in forward
+    x = self.net(occ)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/container.py", line 250, in forward
+    input = module(input)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/net.py", line 29, in forward
+    return self.conv(x)
+           ~~~~~~~~~^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/container.py", line 250, in forward
+    input = module(input)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/conv.py", line 548, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+                                                  ^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1951, in __getattr__
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+
+KeyboardInterrupt

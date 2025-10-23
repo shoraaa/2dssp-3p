@@ -1,0 +1,23 @@
+train:   0%|                                                                 | 0/20 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+train:   0%|                                                                 | 0/20 [00:10<?, ?it/s]
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 137, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 108, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<19 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 156, in train_reinforce
+    total_steps = sum(ed["steps"] for ed in epi_data)
+  File "/workspace/ttdat/2dssp-3p/training.py", line 156, in <genexpr>
+    total_steps = sum(ed["steps"] for ed in epi_data)
+                      ~~^^^^^^^^^
+KeyError: 'steps'

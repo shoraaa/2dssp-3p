@@ -1,0 +1,96 @@
+train:   0%|                                                                 | 0/20 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+[Epoch 1 Diagnostics]
+  Return: -14.4375 (EMA: -14.4375)
+  Temperature: 1.4925
+  Advantage: mean=-5.4057, std=4.5166
+  Policy loss: -40.8389
+  Value loss:  7125.0498
+  Total loss:  3521.6685
+  Entropy/term: 1.7636
+  m: 20.6
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time:  6.620s
+  Model inference:   2.284s (34.5%)
+  Gradient update:   2.890s (43.7%)
+  Overhead (rest):   1.446s (21.8%)
+  Per episode avg:   0.414s
+/workspace/ttdat/2dssp-3p/training.py:209: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:  10%|█▊                | 2/20 [00:10<01:32,  5.13s/it, R0=-13.562 m=21 loss=3227.537 H=1.774]
+
+[Epoch 2 Diagnostics]
+  Return: -13.5625 (EMA: -14.3500)
+  Temperature: 1.4850
+  Advantage: mean=-5.0591, std=4.4501
+  Policy loss: -31.1504
+  Value loss:  6517.4097
+  Total loss:  3227.5366
+  Entropy/term: 1.7739
+  m: 20.8
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time:  4.053s
+  Model inference:   1.478s (36.5%)
+  Gradient update:   2.026s (50.0%)
+  Overhead (rest):   0.548s (13.5%)
+  Per episode avg:   0.253s
+
+[Epoch 3 Diagnostics]
+  Return: -13.0625 (EMA: -14.2212)
+  Temperature: 1.4776
+  Advantage: mean=-4.4182, std=4.4358
+  Policy loss: -35.8022
+  Value loss:  5624.6641
+  Total loss:  2776.5120
+  Entropy/term: 1.7913
+  m: 20.2
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time:  3.932s
+  Model inference:   1.376s (35.0%)
+  Gradient update:   1.999s (50.8%)
+  Overhead (rest):   0.557s (14.2%)
+  Per episode avg:   0.246s
+
+[Epoch 10 Diagnostics]
+  Return: -5.0000 (EMA: -11.1135)
+  Temperature: 1.4267
+  Advantage: mean=-0.7727, std=4.1554
+  Policy loss: -41.2351
+  Value loss:  2555.1628
+  Total loss:  1236.3295
+  Entropy/term: 1.6843
+  m: 18.4
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time:  3.379s
+  Model inference:   1.172s (34.7%)
+  Gradient update:   1.683s (49.8%)
+  Overhead (rest):   0.525s (15.5%)
+  Per episode avg:   0.211s
+
+[val @ epoch 10] m_mean=15.81 (N=32) time=2.7s
+
+[Epoch 20 Diagnostics]
+  Return: 7.9375 (EMA: -1.6143)
+  Temperature: 1.3569
+  Advantage: mean=4.0622, std=4.3082
+  Policy loss: -45.6547
+  Value loss:  5030.2778
+  Total loss:  2469.4709
+  Entropy/term: 1.3148
+  m: 16.8
+
+[Timing Breakdown @ epoch 20]
+  Total epoch time:  3.673s
+  Model inference:   1.203s (32.7%)
+  Gradient update:   1.917s (52.2%)
+  Overhead (rest):   0.553s (15.1%)
+  Per episode avg:   0.230s
+
+[val @ epoch 20] m_mean=15.94 (N=32) time=2.8s
+Saved final REINFORCE checkpoint to ./checkpoints/reinforce_T10_n4_a2_bs16_train512_val32/final_reinforce.pt

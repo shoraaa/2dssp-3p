@@ -1,0 +1,11 @@
+{"time":"2025-10-23T07:58:26.42683274+07:00","level":"INFO","msg":"stream: starting","core version":"0.22.2"}
+{"time":"2025-10-23T07:58:26.871511139+07:00","level":"INFO","msg":"stream: created new stream","id":"uxl28naj"}
+{"time":"2025-10-23T07:58:26.87163697+07:00","level":"INFO","msg":"handler: started","stream_id":"uxl28naj"}
+{"time":"2025-10-23T07:58:26.871978313+07:00","level":"INFO","msg":"stream: started","id":"uxl28naj"}
+{"time":"2025-10-23T07:58:26.872009044+07:00","level":"INFO","msg":"writer: started","stream_id":"uxl28naj"}
+{"time":"2025-10-23T07:58:26.872034724+07:00","level":"INFO","msg":"sender: started","stream_id":"uxl28naj"}
+{"time":"2025-10-23T08:18:39.081868368+07:00","level":"INFO","msg":"stream: closing","id":"uxl28naj"}
+{"time":"2025-10-23T08:18:39.946492398+07:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-10-23T08:18:40.307713117+07:00","level":"INFO","msg":"handler: closed","stream_id":"uxl28naj"}
+{"time":"2025-10-23T08:18:40.307992598+07:00","level":"INFO","msg":"sender: closed","stream_id":"uxl28naj"}
+{"time":"2025-10-23T08:18:40.308032841+07:00","level":"INFO","msg":"stream: closed","id":"uxl28naj"}

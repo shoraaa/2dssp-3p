@@ -1,0 +1,31 @@
+train:   0%|                                                                | 0/100 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+[Detailed Rollout Timing - First Episode]
+  Total steps: 29
+  Phase 1 build:     0.013s (0.0005s/step)
+  Phase 1 inference: 0.200s (0.0069s/step)
+  Phase 2 build:     0.162s (0.0056s/step)
+  Phase 2 inference: 0.071s (0.0024s/step)
+  Phase 3 build:     0.019s (0.0007s/step)
+  Phase 3 inference: 0.071s (0.0025s/step)
+  Env step:          0.001s (0.0000s/step)
+train:   0%|                                                                | 0/100 [00:17<?, ?it/s]
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 111, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<20 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 202, in train_reinforce
+    adv_cat = torch.cat(all_advs) if len(all_advs) else torch.tensor([0.0])
+                                         ^^^^^^^^
+NameError: name 'all_advs' is not defined

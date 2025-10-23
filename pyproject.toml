@@ -1,0 +1,13 @@
+[project]
+name = "2dssp-3p"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.10.7",
+    "nump>=5.5.5.5",
+    "torch>=2.9.0",
+    "tqdm>=4.67.1",
+    "wandb>=0.22.2",
+]

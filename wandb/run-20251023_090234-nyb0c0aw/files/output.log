@@ -1,0 +1,116 @@
+train:   0%|                                                                 | 0/20 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+[Epoch 1 Diagnostics]
+  Return: -20.6875 (EMA: -20.6875)
+  Temperature: 1.4925
+  Advantage: mean=-3.8104, std=5.3818
+  Policy loss: -0.2058
+  Value loss:  43.4201
+  Total loss:  21.4817
+  Entropy/term: 2.2621
+  m: 34.1
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time:  17.146s
+  Model inference:   5.709s (33.3%)
+  Gradient update:   7.162s (41.8%)
+  Overhead (rest):   4.275s (24.9%)
+  Per episode avg:   1.072s
+/workspace/ttdat/2dssp-3p/training.py:214: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:  10%|██                  | 2/20 [00:31<04:43, 15.72s/it, R0=-20.062 m=34 loss=19.091 H=2.273]
+
+[Epoch 2 Diagnostics]
+  Return: -20.0625 (EMA: -20.6250)
+  Temperature: 1.4850
+  Advantage: mean=-4.3387, std=4.4557
+  Policy loss: -0.2040
+  Value loss:  38.6346
+  Total loss:  19.0906
+  Entropy/term: 2.2732
+  m: 33.9
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time:  14.691s
+  Model inference:   4.524s (30.8%)
+  Gradient update:   6.614s (45.0%)
+  Overhead (rest):   3.552s (24.2%)
+  Per episode avg:   0.918s
+
+[Epoch 3 Diagnostics]
+  Return: -18.6250 (EMA: -20.4250)
+  Temperature: 1.4776
+  Advantage: mean=-3.6075, std=5.0236
+  Policy loss: -0.1821
+  Value loss:  38.1959
+  Total loss:  18.8930
+  Entropy/term: 2.2843
+  m: 34.7
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time:  14.531s
+  Model inference:   4.551s (31.3%)
+  Gradient update:   6.272s (43.2%)
+  Overhead (rest):   3.708s (25.5%)
+  Per episode avg:   0.908s
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/tqdm/std.py", line 1196, in __iter__
+    self.close()
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/tqdm/std.py", line 1302, in close
+    self.display(pos=0)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/tqdm/std.py", line 1495, in display
+    self.sp(self.__str__() if msg is None else msg)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/tqdm/std.py", line 1151, in __str__
+    return self.format_meter(**self.format_dict)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/tqdm/std.py", line 637, in format_meter
+    max(1, ncols - disp_len(nobar)) if ncols else 10,
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/tqdm/utils.py", line 383, in disp_len
+    return _text_width(RE_ANSI.sub('', data))
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/tqdm/utils.py", line 375, in _text_width
+    return sum(2 if east_asian_width(ch) in 'FW' else 1 for ch in str(s))
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/tqdm/utils.py", line 375, in <genexpr>
+    return sum(2 if east_asian_width(ch) in 'FW' else 1 for ch in str(s))
+KeyboardInterrupt:
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 137, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 108, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<19 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 98, in train_reinforce
+     ent_sum, ent_den, model_inference_time) = rollout_episode(
+                                               ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        overlap_bonus_coef=overlap_bonus_coef,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/evaluation.py", line 283, in rollout_episode
+    batch2 = build_phase2_batch_from_cache(env, cache, tile_id)
+  File "/workspace/ttdat/2dssp-3p/env.py", line 584, in build_phase2_batch_from_cache
+    env._pivot_has_any_feasible_offset(tile_id, pivot_id)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/env.py", line 352, in _pivot_has_any_feasible_offset
+    overlaps = compute_tile_pair_overlaps(self.tiles[pivot_id], tile, n)
+  File "/workspace/ttdat/2dssp-3p/env.py", line 142, in compute_tile_pair_overlaps
+    if np.any(Aov != Bov):
+       ~~~~~~^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 2580, in any
+    return _wrapreduction_any_all(a, np.logical_or, 'any', axis, out,
+                                  keepdims=keepdims, where=where)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 102, in _wrapreduction_any_all
+    return ufunc.reduce(obj, axis, bool, out, **passkwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

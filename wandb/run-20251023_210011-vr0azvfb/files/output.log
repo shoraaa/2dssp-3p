@@ -1,0 +1,126 @@
+
+[Precompute] Generating datasets...
+[Precompute] Complete!
+  Train dataset: 1024 instances in 0.52s (0.5ms/instance)
+  Val dataset:   32 instances in 0.01s (0.3ms/instance)
+  Total precompute time: 0.53s
+train:   0%|                                                                | 0/209 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+
+[Epoch 1 Diagnostics]
+  Return: -28.4375 (EMA: -28.4375)
+  Temperature: 1.4925
+  Advantage: mean=-6.5683, std=5.0230
+  Policy loss: -11.0366
+  Value loss:  1981.2620
+  Total loss:  979.5719
+  Entropy/term: 2.2448
+  m: 32.4
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time:  10.529s
+  Model inference:   0.758s (7.2%)
+  Gradient update:   1.868s (17.7%)
+  Overhead (rest):   7.903s (75.1%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.896s (8.5%)
+    → Rollout overhead: 6.959s (66.1%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.027s (0.3%)
+    → Loss computation: 0.019s (0.2%)
+  Per episode avg:   0.658s
+/workspace/ttdat/2dssp-3p/training.py:262: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:   1%|▏                | 2/209 [00:18<31:53,  9.24s/it, R0=-30.438 m=34 loss=1118.903 H=2.274]
+
+[Epoch 2 Diagnostics]
+  Return: -30.4375 (EMA: -28.6375)
+  Temperature: 1.4850
+  Advantage: mean=-7.4187, std=4.7867
+  Policy loss: -10.6236
+  Value loss:  2259.0984
+  Total loss:  1118.9030
+  Entropy/term: 2.2739
+  m: 34.4
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time:  8.306s
+  Model inference:   0.346s (4.2%)
+  Gradient update:   1.157s (13.9%)
+  Overhead (rest):   6.802s (81.9%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.020s (0.2%)
+    → Rollout overhead: 6.746s (81.2%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.022s (0.3%)
+    → Loss computation: 0.013s (0.2%)
+  Per episode avg:   0.519s
+
+[Epoch 3 Diagnostics]
+  Return: -29.6875 (EMA: -28.7425)
+  Temperature: 1.4776
+  Advantage: mean=-6.9935, std=5.2557
+  Policy loss: -10.1238
+  Value loss:  2217.6943
+  Total loss:  1098.7004
+  Entropy/term: 2.2827
+  m: 33.7
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time:  8.066s
+  Model inference:   0.343s (4.3%)
+  Gradient update:   1.088s (13.5%)
+  Overhead (rest):   6.635s (82.3%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.023s (0.3%)
+    → Rollout overhead: 6.569s (81.4%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.023s (0.3%)
+    → Loss computation: 0.018s (0.2%)
+  Per episode avg:   0.504s
+
+[Epoch 10 Diagnostics]
+  Return: -26.8125 (EMA: -28.0861)
+  Temperature: 1.4267
+  Advantage: mean=-6.6306, std=4.1036
+  Policy loss: -11.6072
+  Value loss:  1762.2566
+  Total loss:  869.4992
+  Entropy/term: 2.1859
+  m: 30.8
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time:  8.311s
+  Model inference:   0.287s (3.5%)
+  Gradient update:   1.042s (12.5%)
+  Overhead (rest):   6.982s (84.0%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.022s (0.3%)
+    → Rollout overhead: 6.915s (83.2%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.027s (0.3%)
+    → Loss computation: 0.017s (0.2%)
+  Per episode avg:   0.519s
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 138, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 109, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<19 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 310, in train_reinforce
+    m = evaluate_instance(model, venv, vemb, device, temperature=0.7, greedy=True)
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/evaluation.py", line 190, in evaluate_instance
+    batch1 = build_phase1_batch_from_cache(cache)
+TypeError: build_phase1_batch_from_cache() missing 1 required positional argument: 'cache'

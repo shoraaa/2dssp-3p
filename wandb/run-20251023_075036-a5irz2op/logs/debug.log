@@ -1,0 +1,23 @@
+2025-10-23 07:50:36,986 INFO    MainThread:2178837 [wandb_setup.py:_flush():81] Current SDK version is 0.22.2
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_setup.py:_flush():81] Configure stats pid to 2178837
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_setup.py:_flush():81] Loading settings from /home/llmlab/.config/wandb/settings
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_setup.py:_flush():81] Loading settings from /workspace/ttdat/2dssp-3p/wandb/settings
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_init.py:setup_run_log_directory():705] Logging user logs to /workspace/ttdat/2dssp-3p/wandb/run-20251023_075036-a5irz2op/logs/debug.log
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_init.py:setup_run_log_directory():706] Logging internal logs to /workspace/ttdat/2dssp-3p/wandb/run-20251023_075036-a5irz2op/logs/debug-internal.log
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_init.py:init():832] calling init triggers
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_init.py:init():837] wandb.init called with sweep_config: {}
+config: {'alphabet': 2, 'T': 30, 'n': 4, 'batch_size': 16, 'lr': 0.0003, 'epochs': 100, 'gamma': 0.99, 'entropy_coef': 0.01, 'd_tile': 64, 'd_model': 128, 'pivot_feat_dim': 4, 'offset_feat_dim': 8, 'train_data_size': 512, 'val_data_size': 32, 'data_seed': 1234, 'temperature': 1.5, 'max_steps_per_episode': 2000, 'overlap_bonus_coef': 1.0, 'save_dir': './checkpoints', 'eval_every': 10, 'log_every': 50, 'wandb': True, 'seed': 0, 'device': 'cuda', 'resume': None, '_wandb': {}}
+2025-10-23 07:50:36,987 INFO    MainThread:2178837 [wandb_init.py:init():880] starting backend
+2025-10-23 07:50:37,197 INFO    MainThread:2178837 [wandb_init.py:init():883] sending inform_init request
+2025-10-23 07:50:37,204 INFO    MainThread:2178837 [wandb_init.py:init():891] backend started and connected
+2025-10-23 07:50:37,206 INFO    MainThread:2178837 [wandb_init.py:init():961] updated telemetry
+2025-10-23 07:50:37,207 INFO    MainThread:2178837 [wandb_init.py:init():985] communicating run to backend with 90.0 second timeout
+2025-10-23 07:50:37,970 INFO    MainThread:2178837 [wandb_init.py:init():1036] starting run threads in backend
+2025-10-23 07:50:38,040 INFO    MainThread:2178837 [wandb_run.py:_console_start():2509] atexit reg
+2025-10-23 07:50:38,040 INFO    MainThread:2178837 [wandb_run.py:_redirect():2357] redirect: wrap_raw
+2025-10-23 07:50:38,040 INFO    MainThread:2178837 [wandb_run.py:_redirect():2426] Wrapping output streams.
+2025-10-23 07:50:38,040 INFO    MainThread:2178837 [wandb_run.py:_redirect():2449] Redirects installed.
+2025-10-23 07:50:38,044 INFO    MainThread:2178837 [wandb_init.py:init():1076] run started, returning control to user process
+2025-10-23 07:52:40,523 INFO    wandb-AsyncioManager-main:2178837 [service_client.py:_forward_responses():80] Reached EOF.
+2025-10-23 07:52:40,524 INFO    wandb-AsyncioManager-main:2178837 [mailbox.py:close():137] Closing mailbox, abandoning 1 handles.

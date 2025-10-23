@@ -1,0 +1,312 @@
+train:   0%|                                                                | 0/200 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+[Detailed Rollout Timing - First Episode]
+  Total steps: 29
+  Phase 1 build:     0.016s (0.0005s/step)
+  Phase 1 inference: 0.406s (0.0140s/step)
+  Phase 2 build:     0.167s (0.0057s/step)
+  Phase 2 inference: 0.228s (0.0079s/step)
+  Phase 3 build:     0.020s (0.0007s/step)
+  Phase 3 inference: 0.392s (0.0135s/step)
+  Env step:          0.001s (0.0000s/step)
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time: 30.808s
+  Tile embedding:   0.386s (1.3%)
+  Build batches:    3.443s (11.2%)
+  Model inference:  13.128s (42.6%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.695s (44.5%)
+  Other/overhead:   0.138s (0.4%)
+  Per episode avg:  1.926s
+  Per step avg:     0.066s
+/workspace/ttdat/2dssp-3p/training.py:193: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  tbar.set_postfix_str(f"R0={batch_avg_return:.3f} m={mean_m:.0f} steps={mean_steps:.1f} loss={float(loss):.3f}")
+train:   4%|▍          | 9/200 [04:18<1:29:41, 28.18s/it, R0=-23.546 m=30 steps=29.0 loss=36350.562]
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time: 29.788s
+  Tile embedding:   0.023s (0.1%)
+  Build batches:    3.407s (11.4%)
+  Model inference:  11.451s (38.4%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  14.770s (49.6%)
+  Other/overhead:   0.118s (0.4%)
+  Per episode avg:  1.862s
+  Per step avg:     0.064s
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time: 29.465s
+  Tile embedding:   0.022s (0.1%)
+  Build batches:    3.437s (11.7%)
+  Model inference:  11.225s (38.1%)
+  Env step:         0.017s (0.1%)
+  Gradient update:  14.643s (49.7%)
+  Other/overhead:   0.120s (0.4%)
+  Per episode avg:  1.842s
+  Per step avg:     0.064s
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time: 28.651s
+  Tile embedding:   0.028s (0.1%)
+  Build batches:    3.445s (12.0%)
+  Model inference:  10.827s (37.8%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  14.212s (49.6%)
+  Other/overhead:   0.120s (0.4%)
+  Per episode avg:  1.791s
+  Per step avg:     0.062s
+  output = torch._nested_tensor_from_mask(
+
+[val @ epoch 10] m_mean=40.88 steps_mean=29.0 (N=32)
+train:  20%|█▉        | 39/200 [19:49<1:15:54, 28.29s/it, R0=-24.389 m=31 steps=29.0 loss=36963.660]
+
+[Timing Breakdown @ epoch 20]
+  Total epoch time: 27.689s
+  Tile embedding:   0.026s (0.1%)
+  Build batches:    3.444s (12.4%)
+  Model inference:  10.977s (39.6%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.106s (47.3%)
+  Other/overhead:   0.119s (0.4%)
+  Per episode avg:  1.731s
+  Per step avg:     0.060s
+
+[val @ epoch 20] m_mean=40.84 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 30]
+  Total epoch time: 28.134s
+  Tile embedding:   0.028s (0.1%)
+  Build batches:    3.507s (12.5%)
+  Model inference:  10.762s (38.3%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.698s (48.7%)
+  Other/overhead:   0.121s (0.4%)
+  Per episode avg:  1.758s
+  Per step avg:     0.061s
+
+[val @ epoch 30] m_mean=39.81 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 40]
+  Total epoch time: 28.225s
+  Tile embedding:   0.026s (0.1%)
+  Build batches:    3.348s (11.9%)
+  Model inference:  10.558s (37.4%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  14.159s (50.2%)
+  Other/overhead:   0.117s (0.4%)
+  Per episode avg:  1.764s
+  Per step avg:     0.061s
+
+[val @ epoch 40] m_mean=38.22 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 50]
+  Total epoch time: 28.055s
+  Tile embedding:   0.023s (0.1%)
+  Build batches:    3.388s (12.1%)
+  Model inference:  10.700s (38.1%)
+  Env step:         0.017s (0.1%)
+  Gradient update:  13.808s (49.2%)
+  Other/overhead:   0.118s (0.4%)
+  Per episode avg:  1.753s
+  Per step avg:     0.060s
+
+[val @ epoch 50] m_mean=38.25 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 60]
+  Total epoch time: 28.605s
+  Tile embedding:   0.027s (0.1%)
+  Build batches:    3.387s (11.8%)
+  Model inference:  10.766s (37.6%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  14.284s (49.9%)
+  Other/overhead:   0.123s (0.4%)
+  Per episode avg:  1.788s
+  Per step avg:     0.062s
+
+[val @ epoch 60] m_mean=39.41 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 70]
+  Total epoch time: 27.785s
+  Tile embedding:   0.029s (0.1%)
+  Build batches:    3.423s (12.3%)
+  Model inference:  10.791s (38.8%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.403s (48.2%)
+  Other/overhead:   0.121s (0.4%)
+  Per episode avg:  1.737s
+  Per step avg:     0.060s
+
+[val @ epoch 70] m_mean=39.31 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 80]
+  Total epoch time: 28.095s
+  Tile embedding:   0.026s (0.1%)
+  Build batches:    3.381s (12.0%)
+  Model inference:  10.614s (37.8%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.938s (49.6%)
+  Other/overhead:   0.119s (0.4%)
+  Per episode avg:  1.756s
+  Per step avg:     0.061s
+
+[val @ epoch 80] m_mean=40.53 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 90]
+  Total epoch time: 27.765s
+  Tile embedding:   0.023s (0.1%)
+  Build batches:    3.506s (12.6%)
+  Model inference:  10.756s (38.7%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.345s (48.1%)
+  Other/overhead:   0.118s (0.4%)
+  Per episode avg:  1.735s
+  Per step avg:     0.060s
+
+[val @ epoch 90] m_mean=40.59 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 100]
+  Total epoch time: 27.756s
+  Tile embedding:   0.024s (0.1%)
+  Build batches:    3.252s (11.7%)
+  Model inference:  10.459s (37.7%)
+  Env step:         0.017s (0.1%)
+  Gradient update:  13.888s (50.0%)
+  Other/overhead:   0.116s (0.4%)
+  Per episode avg:  1.735s
+  Per step avg:     0.060s
+
+[val @ epoch 100] m_mean=38.06 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 110]
+  Total epoch time: 28.357s
+  Tile embedding:   0.025s (0.1%)
+  Build batches:    3.441s (12.1%)
+  Model inference:  10.910s (38.5%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.839s (48.8%)
+  Other/overhead:   0.123s (0.4%)
+  Per episode avg:  1.772s
+  Per step avg:     0.061s
+
+[val @ epoch 110] m_mean=38.56 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 120]
+  Total epoch time: 28.064s
+  Tile embedding:   0.029s (0.1%)
+  Build batches:    3.419s (12.2%)
+  Model inference:  11.082s (39.5%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.393s (47.7%)
+  Other/overhead:   0.122s (0.4%)
+  Per episode avg:  1.754s
+  Per step avg:     0.060s
+
+[val @ epoch 120] m_mean=38.25 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 130]
+  Total epoch time: 28.428s
+  Tile embedding:   0.025s (0.1%)
+  Build batches:    3.406s (12.0%)
+  Model inference:  10.726s (37.7%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  14.133s (49.7%)
+  Other/overhead:   0.120s (0.4%)
+  Per episode avg:  1.777s
+  Per step avg:     0.061s
+
+[val @ epoch 130] m_mean=34.97 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 140]
+  Total epoch time: 28.327s
+  Tile embedding:   0.028s (0.1%)
+  Build batches:    3.371s (11.9%)
+  Model inference:  10.952s (38.7%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.835s (48.8%)
+  Other/overhead:   0.124s (0.4%)
+  Per episode avg:  1.770s
+  Per step avg:     0.061s
+
+[val @ epoch 140] m_mean=28.62 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 150]
+  Total epoch time: 28.536s
+  Tile embedding:   0.026s (0.1%)
+  Build batches:    3.545s (12.4%)
+  Model inference:  11.207s (39.3%)
+  Env step:         0.019s (0.1%)
+  Gradient update:  13.614s (47.7%)
+  Other/overhead:   0.125s (0.4%)
+  Per episode avg:  1.783s
+  Per step avg:     0.061s
+
+[val @ epoch 150] m_mean=28.88 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 160]
+  Total epoch time: 28.705s
+  Tile embedding:   0.027s (0.1%)
+  Build batches:    3.428s (11.9%)
+  Model inference:  10.962s (38.2%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  14.150s (49.3%)
+  Other/overhead:   0.121s (0.4%)
+  Per episode avg:  1.794s
+  Per step avg:     0.062s
+
+[val @ epoch 160] m_mean=28.47 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 170]
+  Total epoch time: 28.417s
+  Tile embedding:   0.027s (0.1%)
+  Build batches:    3.479s (12.2%)
+  Model inference:  10.741s (37.8%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  14.028s (49.4%)
+  Other/overhead:   0.124s (0.4%)
+  Per episode avg:  1.776s
+  Per step avg:     0.061s
+
+[val @ epoch 170] m_mean=26.91 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 180]
+  Total epoch time: 28.308s
+  Tile embedding:   0.028s (0.1%)
+  Build batches:    3.387s (12.0%)
+  Model inference:  10.901s (38.5%)
+  Env step:         0.018s (0.1%)
+  Gradient update:  13.851s (48.9%)
+  Other/overhead:   0.122s (0.4%)
+  Per episode avg:  1.769s
+  Per step avg:     0.061s
+
+[val @ epoch 180] m_mean=26.56 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 190]
+  Total epoch time: 28.515s
+  Tile embedding:   0.027s (0.1%)
+  Build batches:    3.483s (12.2%)
+  Model inference:  11.002s (38.6%)
+  Env step:         0.019s (0.1%)
+  Gradient update:  13.857s (48.6%)
+  Other/overhead:   0.126s (0.4%)
+  Per episode avg:  1.782s
+  Per step avg:     0.061s
+
+[val @ epoch 190] m_mean=29.69 steps_mean=29.0 (N=32)
+
+[Timing Breakdown @ epoch 200]
+  Total epoch time: 27.959s
+  Tile embedding:   0.027s (0.1%)
+  Build batches:    3.516s (12.6%)
+  Model inference:  11.048s (39.5%)
+  Env step:         0.019s (0.1%)
+  Gradient update:  13.226s (47.3%)
+  Other/overhead:   0.123s (0.4%)
+  Per episode avg:  1.747s
+  Per step avg:     0.060s
+
+[val @ epoch 200] m_mean=35.00 steps_mean=29.0 (N=32)
+Saved final REINFORCE checkpoint to ./checkpoints/reinforce_T30_n4_a2_bs16_train512_val32/final_reinforce.pt

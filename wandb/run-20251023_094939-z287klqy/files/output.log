@@ -1,0 +1,166 @@
+
+[Precompute] Generating datasets...
+[Precompute] Complete!
+  Train dataset: 1024 instances in 0.55s (0.5ms/instance)
+  Val dataset:   32 instances in 0.02s (0.5ms/instance)
+  Total precompute time: 0.56s
+train:   0%|                                                                | 0/209 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+
+[Epoch 1 Diagnostics]
+  Return: -30.1250 (EMA: -30.1250)
+  Temperature: 1.4925
+  Advantage: mean=-7.2042, std=5.1674
+  Policy loss: -9.8896
+  Value loss:  2277.7986
+  Total loss:  1128.9867
+  Entropy/term: 2.2891
+  m: 34.1
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time:  17.178s
+  Model inference:   5.687s (33.1%)
+  Gradient update:   7.037s (41.0%)
+  Overhead (rest):   4.453s (25.9%)
+  Per episode avg:   1.074s
+/workspace/ttdat/2dssp-3p/training.py:230: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:   1%|▏                | 2/209 [00:32<54:51, 15.90s/it, R0=-29.812 m=34 loss=1125.175 H=2.261]
+
+[Epoch 2 Diagnostics]
+  Return: -29.8125 (EMA: -30.0938)
+  Temperature: 1.4850
+  Advantage: mean=-7.1800, std=5.1732
+  Policy loss: -9.5150
+  Value loss:  2269.4248
+  Total loss:  1125.1748
+  Entropy/term: 2.2611
+  m: 33.8
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time:  14.969s
+  Model inference:   4.701s (31.4%)
+  Gradient update:   6.636s (44.3%)
+  Overhead (rest):   3.632s (24.3%)
+  Per episode avg:   0.936s
+
+[Epoch 3 Diagnostics]
+  Return: -31.3125 (EMA: -30.2156)
+  Temperature: 1.4776
+  Advantage: mean=-7.5679, std=5.3262
+  Policy loss: -11.7106
+  Value loss:  2481.8237
+  Total loss:  1229.1786
+  Entropy/term: 2.2687
+  m: 35.3
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time:  13.870s
+  Model inference:   4.324s (31.2%)
+  Gradient update:   6.023s (43.4%)
+  Overhead (rest):   3.523s (25.4%)
+  Per episode avg:   0.867s
+
+[Epoch 10 Diagnostics]
+  Return: -27.0625 (EMA: -29.1581)
+  Temperature: 1.4267
+  Advantage: mean=-6.5830, std=4.6561
+  Policy loss: -9.3343
+  Value loss:  1884.0908
+  Total loss:  932.6888
+  Entropy/term: 2.2264
+  m: 31.1
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time:  13.309s
+  Model inference:   4.007s (30.1%)
+  Gradient update:   5.699s (42.8%)
+  Overhead (rest):   3.603s (27.1%)
+  Per episode avg:   0.832s
+
+[val @ epoch 10] m_mean=29.38 (N=32) time=12.8s
+  ✓ New best model saved! val_m=29.38 (previous best: 29.38)
+
+[Epoch 20 Diagnostics]
+  Return: -24.4375 (EMA: -26.5773)
+  Temperature: 1.3569
+  Advantage: mean=-6.1204, std=3.8621
+  Policy loss: -5.3739
+  Value loss:  1517.9320
+  Total loss:  753.5722
+  Entropy/term: 1.9924
+  m: 28.4
+
+[Timing Breakdown @ epoch 20]
+  Total epoch time:  13.272s
+  Model inference:   4.034s (30.4%)
+  Gradient update:   5.702s (43.0%)
+  Overhead (rest):   3.536s (26.6%)
+  Per episode avg:   0.829s
+
+[val @ epoch 20] m_mean=27.16 (N=32) time=12.7s
+  ✓ New best model saved! val_m=27.16 (previous best: 27.16)
+
+[Epoch 30 Diagnostics]
+  Return: -23.2500 (EMA: -24.6153)
+  Temperature: 1.2906
+  Advantage: mean=-5.8319, std=3.8029
+  Policy loss: -4.4621
+  Value loss:  1404.7937
+  Total loss:  697.9165
+  Entropy/term: 1.8274
+  m: 27.2
+
+[Timing Breakdown @ epoch 30]
+  Total epoch time:  13.339s
+  Model inference:   3.980s (29.8%)
+  Gradient update:   5.767s (43.2%)
+  Overhead (rest):   3.592s (26.9%)
+  Per episode avg:   0.834s
+
+[val @ epoch 30] m_mean=26.53 (N=32) time=14.0s
+  ✓ New best model saved! val_m=26.53 (previous best: 26.53)
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 138, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 109, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<19 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 194, in train_reinforce
+    entropy_term = (total_entropy_sum / max(1, total_entropy_den))
+    ^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/_tensor.py", line 625, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/autograd/__init__.py", line 354, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/autograd/graph.py", line 841, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+KeyboardInterrupt

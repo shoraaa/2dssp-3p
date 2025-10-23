@@ -1,0 +1,327 @@
+
+[Precompute] Generating datasets...
+[Precompute] Complete!
+  Train dataset: 1024 instances in 0.54s (0.5ms/instance)
+  Val dataset:   32 instances in 0.01s (0.3ms/instance)
+  Total precompute time: 0.55s
+train:   0%|                                                                | 0/209 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+
+[Epoch 1 Diagnostics]
+  Return: -30.6250 (EMA: -30.6250)
+  Temperature: 1.4925
+  Advantage: mean=-7.4414, std=5.2093
+  Policy loss: -10.0167
+  Value loss:  2391.1006
+  Total loss:  1185.5110
+  Entropy/term: 2.2761
+  m: 34.6
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time:  7.552s
+  Model inference:   0.700s (9.3%)
+  Gradient update:   2.217s (29.4%)
+  Overhead (rest):   4.635s (61.4%)
+  Per episode avg:   0.472s
+/workspace/ttdat/2dssp-3p/training.py:236: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:   1%|▏                | 2/209 [00:12<21:17,  6.17s/it, R0=-30.000 m=34 loss=1065.510 H=2.266]
+
+[Epoch 2 Diagnostics]
+  Return: -30.0000 (EMA: -30.5625)
+  Temperature: 1.4850
+  Advantage: mean=-7.1335, std=4.8374
+  Policy loss: -10.9059
+  Value loss:  2152.8762
+  Total loss:  1065.5095
+  Entropy/term: 2.2663
+  m: 34.0
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time:  5.167s
+  Model inference:   0.352s (6.8%)
+  Gradient update:   1.084s (21.0%)
+  Overhead (rest):   3.731s (72.2%)
+  Per episode avg:   0.323s
+
+[Epoch 3 Diagnostics]
+  Return: -29.9375 (EMA: -30.5000)
+  Temperature: 1.4776
+  Advantage: mean=-7.2991, std=5.2212
+  Policy loss: -11.0729
+  Value loss:  2333.9089
+  Total loss:  1155.8590
+  Entropy/term: 2.2554
+  m: 33.9
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time:  5.207s
+  Model inference:   0.338s (6.5%)
+  Gradient update:   1.173s (22.5%)
+  Overhead (rest):   3.696s (71.0%)
+  Per episode avg:   0.325s
+
+[Epoch 10 Diagnostics]
+  Return: -27.6875 (EMA: -29.1855)
+  Temperature: 1.4267
+  Advantage: mean=-7.0880, std=4.3026
+  Policy loss: -8.7679
+  Value loss:  1992.6333
+  Total loss:  987.5269
+  Entropy/term: 2.1802
+  m: 31.7
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time:  4.820s
+  Model inference:   0.249s (5.2%)
+  Gradient update:   1.069s (22.2%)
+  Overhead (rest):   3.502s (72.7%)
+  Per episode avg:   0.301s
+
+[val @ epoch 10] m_mean=30.28 (N=32) time=14.5s
+  ✓ New best model saved! val_m=30.28 (previous best: 30.28)
+
+[Epoch 20 Diagnostics]
+  Return: -24.4375 (EMA: -26.5562)
+  Temperature: 1.3569
+  Advantage: mean=-6.1302, std=3.8492
+  Policy loss: -6.6087
+  Value loss:  1518.5540
+  Total loss:  752.6480
+  Entropy/term: 2.0289
+  m: 28.4
+
+[Timing Breakdown @ epoch 20]
+  Total epoch time:  5.330s
+  Model inference:   0.246s (4.6%)
+  Gradient update:   1.073s (20.1%)
+  Overhead (rest):   4.010s (75.2%)
+  Per episode avg:   0.333s
+
+[val @ epoch 20] m_mean=30.53 (N=32) time=13.3s
+
+[Epoch 30 Diagnostics]
+  Return: -23.0000 (EMA: -24.5895)
+  Temperature: 1.2906
+  Advantage: mean=-5.6054, std=3.8541
+  Policy loss: -4.9559
+  Value loss:  1341.0391
+  Total loss:  665.5450
+  Entropy/term: 1.8668
+  m: 27.0
+
+[Timing Breakdown @ epoch 30]
+  Total epoch time:  4.812s
+  Model inference:   0.231s (4.8%)
+  Gradient update:   1.021s (21.2%)
+  Overhead (rest):   3.561s (74.0%)
+  Per episode avg:   0.301s
+
+[val @ epoch 30] m_mean=30.97 (N=32) time=13.1s
+
+[Epoch 40 Diagnostics]
+  Return: -22.9375 (EMA: -23.6009)
+  Temperature: 1.2275
+  Advantage: mean=-5.5955, std=3.8219
+  Policy loss: -2.2964
+  Value loss:  1330.6659
+  Total loss:  663.0187
+  Entropy/term: 1.7824
+  m: 26.9
+
+[Timing Breakdown @ epoch 40]
+  Total epoch time:  4.909s
+  Model inference:   0.221s (4.5%)
+  Gradient update:   1.012s (20.6%)
+  Overhead (rest):   3.676s (74.9%)
+  Per episode avg:   0.307s
+
+[val @ epoch 40] m_mean=30.22 (N=32) time=12.9s
+  ✓ New best model saved! val_m=30.22 (previous best: 30.22)
+
+[Epoch 50 Diagnostics]
+  Return: -23.1875 (EMA: -23.2728)
+  Temperature: 1.1675
+  Advantage: mean=-5.5383, std=3.7617
+  Policy loss: -1.8102
+  Value loss:  1298.9790
+  Total loss:  647.6624
+  Entropy/term: 1.6885
+  m: 27.2
+
+[Timing Breakdown @ epoch 50]
+  Total epoch time:  5.156s
+  Model inference:   0.220s (4.3%)
+  Gradient update:   1.103s (21.4%)
+  Overhead (rest):   3.833s (74.3%)
+  Per episode avg:   0.322s
+
+[val @ epoch 50] m_mean=30.81 (N=32) time=13.2s
+
+[Epoch 60 Diagnostics]
+  Return: -23.4375 (EMA: -23.0275)
+  Temperature: 1.1104
+  Advantage: mean=-5.3676, std=3.7329
+  Policy loss: -2.7574
+  Value loss:  1238.7424
+  Total loss:  616.5974
+  Entropy/term: 1.6457
+  m: 27.4
+
+[Timing Breakdown @ epoch 60]
+  Total epoch time:  5.005s
+  Model inference:   0.225s (4.5%)
+  Gradient update:   1.091s (21.8%)
+  Overhead (rest):   3.689s (73.7%)
+  Per episode avg:   0.313s
+
+[val @ epoch 60] m_mean=30.97 (N=32) time=12.9s
+
+[Epoch 70 Diagnostics]
+  Return: -23.1250 (EMA: -22.9857)
+  Temperature: 1.0561
+  Advantage: mean=-4.5598, std=4.1700
+  Policy loss: -2.9583
+  Value loss:  1106.1515
+  Total loss:  550.1010
+  Entropy/term: 1.6405
+  m: 27.1
+
+[Timing Breakdown @ epoch 70]
+  Total epoch time:  5.176s
+  Model inference:   0.237s (4.6%)
+  Gradient update:   1.099s (21.2%)
+  Overhead (rest):   3.840s (74.2%)
+  Per episode avg:   0.323s
+
+[val @ epoch 70] m_mean=30.53 (N=32) time=13.2s
+
+[Epoch 80 Diagnostics]
+  Return: -22.3750 (EMA: -22.7902)
+  Temperature: 1.0045
+  Advantage: mean=-2.8456, std=4.7742
+  Policy loss: -4.8277
+  Value loss:  894.3927
+  Total loss:  442.3524
+  Entropy/term: 1.6206
+  m: 26.4
+
+[Timing Breakdown @ epoch 80]
+  Total epoch time:  4.892s
+  Model inference:   0.223s (4.6%)
+  Gradient update:   1.071s (21.9%)
+  Overhead (rest):   3.598s (73.5%)
+  Per episode avg:   0.306s
+
+[val @ epoch 80] m_mean=28.84 (N=32) time=13.5s
+  ✓ New best model saved! val_m=28.84 (previous best: 28.84)
+
+[Epoch 90 Diagnostics]
+  Return: -23.0000 (EMA: -22.9057)
+  Temperature: 0.9554
+  Advantage: mean=-0.3621, std=6.2177
+  Policy loss: -3.8447
+  Value loss:  1122.5177
+  Total loss:  557.3986
+  Entropy/term: 1.5547
+  m: 27.0
+
+[Timing Breakdown @ epoch 90]
+  Total epoch time:  5.566s
+  Model inference:   0.253s (4.5%)
+  Gradient update:   1.173s (21.1%)
+  Overhead (rest):   4.140s (74.4%)
+  Per episode avg:   0.348s
+
+[val @ epoch 90] m_mean=28.72 (N=32) time=12.6s
+  ✓ New best model saved! val_m=28.72 (previous best: 28.72)
+
+[Epoch 100 Diagnostics]
+  Return: -23.0000 (EMA: -23.0230)
+  Temperature: 0.9087
+  Advantage: mean=-0.1203, std=5.8518
+  Policy loss: 1.5710
+  Value loss:  991.3357
+  Total loss:  497.2243
+  Entropy/term: 1.4512
+  m: 27.0
+
+[Timing Breakdown @ epoch 100]
+  Total epoch time:  4.879s
+  Model inference:   0.217s (4.4%)
+  Gradient update:   1.077s (22.1%)
+  Overhead (rest):   3.585s (73.5%)
+  Per episode avg:   0.305s
+
+[val @ epoch 100] m_mean=28.34 (N=32) time=13.3s
+  ✓ New best model saved! val_m=28.34 (previous best: 28.34)
+
+[Epoch 110 Diagnostics]
+  Return: -24.1875 (EMA: -23.4087)
+  Temperature: 0.8642
+  Advantage: mean=-0.2758, std=5.8118
+  Policy loss: 9.6464
+  Value loss:  979.6362
+  Total loss:  499.4514
+  Entropy/term: 1.3113
+  m: 28.2
+
+[Timing Breakdown @ epoch 110]
+  Total epoch time:  5.043s
+  Model inference:   0.229s (4.5%)
+  Gradient update:   1.123s (22.3%)
+  Overhead (rest):   3.691s (73.2%)
+  Per episode avg:   0.315s
+
+[val @ epoch 110] m_mean=29.28 (N=32) time=12.6s
+
+[Epoch 120 Diagnostics]
+  Return: -24.1875 (EMA: -23.6869)
+  Temperature: 0.8220
+  Advantage: mean=-0.0679, std=5.6088
+  Policy loss: 10.7093
+  Value loss:  910.4677
+  Total loss:  465.9305
+  Entropy/term: 1.2624
+  m: 28.2
+
+[Timing Breakdown @ epoch 120]
+  Total epoch time:  5.088s
+  Model inference:   0.230s (4.5%)
+  Gradient update:   1.033s (20.3%)
+  Overhead (rest):   3.825s (75.2%)
+  Per episode avg:   0.318s
+Traceback (most recent call last):
+  File "/workspace/ttdat/2dssp-3p/run.py", line 138, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/ttdat/2dssp-3p/run.py", line 109, in main
+    train_reinforce(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<19 lines>...
+        data_seed=args.data_seed,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/ttdat/2dssp-3p/training.py", line 270, in train_reinforce
+    "train/policy_loss": float(policy_loss.item()),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/workspace/ttdat/2dssp-3p/evaluation.py", line 193, in evaluate_instance
+    batch2 = build_phase2_batch_from_cache(env, cache, tile_id)
+  File "/workspace/ttdat/2dssp-3p/env.py", line 584, in build_phase2_batch_from_cache
+  File "/workspace/ttdat/2dssp-3p/env.py", line 352, in _pivot_has_any_feasible_offset
+    if feasible_on_occupancy(tile, x, y, self.occ):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/env.py", line 142, in compute_tile_pair_overlaps
+    if np.any(Aov != Bov):
+       ~~~~~~^^^^^^^^^^^^
+  File "/workspace/ttdat/2dssp-3p/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 2472, in _any_dispatcher
+    def _any_dispatcher(a, axis=None, out=None, keepdims=None, *,
+
+KeyboardInterrupt

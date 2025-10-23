@@ -1,0 +1,261 @@
+train:   0%|                                                                | 0/100 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+[Detailed Rollout Timing - First Episode]
+  Total steps: 29
+  Phase 1 build:     0.045s (0.0015s/step)
+  Phase 1 inference: 0.220s (0.0076s/step)
+  Phase 2 build:     0.229s (0.0079s/step)
+  Phase 2 inference: 0.084s (0.0029s/step)
+  Phase 3 build:     0.034s (0.0012s/step)
+  Phase 3 inference: 0.086s (0.0030s/step)
+  Env step:          0.001s (0.0000s/step)
+
+[Epoch 1 Diagnostics]
+  Return: -13.8750 (EMA: -13.8750)
+  Temperature: 1.4925
+  Advantage: mean=-2.0502, std=4.5195
+  Policy loss: -0.0840
+  Value loss:  24.5855
+  Total loss:  12.1860
+  Entropy/term: 2.2737
+  Steps: 29.0, m: 33.0
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time: 17.322s
+  Tile embedding:   0.822s (4.7%)
+  Build batches:    3.569s (20.6%)
+  Model inference:  5.697s (32.9%)
+  Env step:         0.015s (0.1%)
+  Gradient update:  7.071s (40.8%)
+  Other/overhead:   0.147s (0.8%)
+  Per episode avg:  1.083s
+  Per step avg:     0.037s
+/workspace/ttdat/2dssp-3p/training.py:229: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:   2%|▏       | 2/100 [00:32<26:17, 16.09s/it, R0=-13.938 m=34 steps=29.0 loss=16.483 H=2.282]
+
+[Epoch 2 Diagnostics]
+  Return: -13.9375 (EMA: -13.8812)
+  Temperature: 1.4850
+  Advantage: mean=-2.2499, std=5.3212
+  Policy loss: -0.1528
+  Value loss:  33.3166
+  Total loss:  16.4828
+  Entropy/term: 2.2817
+  Steps: 29.0, m: 34.0
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time: 15.195s
+  Tile embedding:   0.027s (0.2%)
+  Build batches:    3.860s (25.4%)
+  Model inference:  4.678s (30.8%)
+  Env step:         0.015s (0.1%)
+  Gradient update:  6.427s (42.3%)
+  Other/overhead:   0.188s (1.2%)
+  Per episode avg:  0.950s
+  Per step avg:     0.033s
+
+[Epoch 3 Diagnostics]
+  Return: -10.8125 (EMA: -13.5744)
+  Temperature: 1.4776
+  Advantage: mean=-1.1583, std=4.5512
+  Policy loss: -0.0854
+  Value loss:  22.0101
+  Total loss:  10.8971
+  Entropy/term: 2.2506
+  Steps: 29.0, m: 33.1
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time: 14.439s
+  Tile embedding:   0.033s (0.2%)
+  Build batches:    3.838s (26.6%)
+  Model inference:  4.407s (30.5%)
+  Env step:         0.015s (0.1%)
+  Gradient update:  5.962s (41.3%)
+  Other/overhead:   0.185s (1.3%)
+  Per episode avg:  0.902s
+  Per step avg:     0.031s
+
+[Epoch 10 Diagnostics]
+  Return: 1.8125 (EMA: -8.7509)
+  Temperature: 1.4267
+  Advantage: mean=3.1663, std=5.1164
+  Policy loss: -0.0702
+  Value loss:  36.1459
+  Total loss:  17.9807
+  Entropy/term: 2.2023
+  Steps: 29.0, m: 33.0
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time: 14.150s
+  Tile embedding:   0.029s (0.2%)
+  Build batches:    3.596s (25.4%)
+  Model inference:  4.058s (28.7%)
+  Env step:         0.015s (0.1%)
+  Gradient update:  6.320s (44.7%)
+  Other/overhead:   0.132s (0.9%)
+  Per episode avg:  0.884s
+  Per step avg:     0.030s
+
+[val @ epoch 10] m_mean=51.97 steps_mean=29.0 (N=32)
+
+[Epoch 20 Diagnostics]
+  Return: 20.6250 (EMA: 6.2524)
+  Temperature: 1.3569
+  Advantage: mean=7.3607, std=5.9416
+  Policy loss: 0.0014
+  Value loss:  89.4057
+  Total loss:  44.6839
+  Entropy/term: 2.0364
+  Steps: 29.0, m: 30.9
+
+[Timing Breakdown @ epoch 20]
+  Total epoch time: 14.290s
+  Tile embedding:   0.029s (0.2%)
+  Build batches:    3.964s (27.7%)
+  Model inference:  4.174s (29.2%)
+  Env step:         0.016s (0.1%)
+  Gradient update:  5.908s (41.3%)
+  Other/overhead:   0.200s (1.4%)
+  Per episode avg:  0.893s
+  Per step avg:     0.031s
+
+[val @ epoch 20] m_mean=53.62 steps_mean=29.0 (N=32)
+
+[Epoch 30 Diagnostics]
+  Return: 32.2500 (EMA: 19.6428)
+  Temperature: 1.2906
+  Advantage: mean=10.8606, std=5.5896
+  Policy loss: 0.0062
+  Value loss:  149.1292
+  Total loss:  74.5518
+  Entropy/term: 1.8950
+  Steps: 29.0, m: 30.8
+
+[Timing Breakdown @ epoch 30]
+  Total epoch time: 13.244s
+  Tile embedding:   0.030s (0.2%)
+  Build batches:    3.423s (25.8%)
+  Model inference:  3.900s (29.4%)
+  Env step:         0.015s (0.1%)
+  Gradient update:  5.782s (43.7%)
+  Other/overhead:   0.095s (0.7%)
+  Per episode avg:  0.828s
+  Per step avg:     0.029s
+
+[val @ epoch 30] m_mean=51.25 steps_mean=29.0 (N=32)
+
+[Epoch 40 Diagnostics]
+  Return: 33.2500 (EMA: 27.6101)
+  Temperature: 1.2275
+  Advantage: mean=11.4047, std=5.7332
+  Policy loss: 0.1008
+  Value loss:  162.8659
+  Total loss:  81.5156
+  Entropy/term: 1.8179
+  Steps: 29.0, m: 30.4
+
+[Timing Breakdown @ epoch 40]
+  Total epoch time: 13.918s
+  Tile embedding:   0.031s (0.2%)
+  Build batches:    3.420s (24.6%)
+  Model inference:  3.888s (27.9%)
+  Env step:         0.015s (0.1%)
+  Gradient update:  6.470s (46.5%)
+  Other/overhead:   0.095s (0.7%)
+  Per episode avg:  0.870s
+  Per step avg:     0.030s
+
+[val @ epoch 40] m_mean=54.22 steps_mean=29.0 (N=32)
+
+[Epoch 50 Diagnostics]
+  Return: 39.6250 (EMA: 33.4697)
+  Temperature: 1.1675
+  Advantage: mean=12.8886, std=6.5277
+  Policy loss: 0.1180
+  Value loss:  208.6345
+  Total loss:  104.4180
+  Entropy/term: 1.7221
+  Steps: 29.0, m: 29.8
+
+[Timing Breakdown @ epoch 50]
+  Total epoch time: 14.029s
+  Tile embedding:   0.029s (0.2%)
+  Build batches:    3.621s (25.8%)
+  Model inference:  4.284s (30.5%)
+  Env step:         0.016s (0.1%)
+  Gradient update:  5.980s (42.6%)
+  Other/overhead:   0.099s (0.7%)
+  Per episode avg:  0.877s
+  Per step avg:     0.030s
+
+[val @ epoch 50] m_mean=53.72 steps_mean=29.0 (N=32)
+
+[Epoch 60 Diagnostics]
+  Return: 40.0000 (EMA: 37.4903)
+  Temperature: 1.1104
+  Advantage: mean=12.8340, std=6.8501
+  Policy loss: 0.1695
+  Value loss:  211.5335
+  Total loss:  105.9195
+  Entropy/term: 1.6718
+  Steps: 29.0, m: 29.1
+
+[Timing Breakdown @ epoch 60]
+  Total epoch time: 13.370s
+  Tile embedding:   0.027s (0.2%)
+  Build batches:    3.500s (26.2%)
+  Model inference:  4.005s (30.0%)
+  Env step:         0.016s (0.1%)
+  Gradient update:  5.727s (42.8%)
+  Other/overhead:   0.097s (0.7%)
+  Per episode avg:  0.836s
+  Per step avg:     0.029s
+
+[val @ epoch 60] m_mean=52.47 steps_mean=29.0 (N=32)
+
+[Epoch 70 Diagnostics]
+  Return: 43.0000 (EMA: 38.7424)
+  Temperature: 1.0561
+  Advantage: mean=13.7434, std=6.8218
+  Policy loss: 0.2236
+  Value loss:  235.3164
+  Total loss:  117.8654
+  Entropy/term: 1.6439
+  Steps: 29.0, m: 28.2
+
+[Timing Breakdown @ epoch 70]
+  Total epoch time: 13.310s
+  Tile embedding:   0.030s (0.2%)
+  Build batches:    3.336s (25.1%)
+  Model inference:  3.889s (29.2%)
+  Env step:         0.015s (0.1%)
+  Gradient update:  5.945s (44.7%)
+  Other/overhead:   0.095s (0.7%)
+  Per episode avg:  0.832s
+  Per step avg:     0.029s
+
+[val @ epoch 70] m_mean=50.59 steps_mean=29.0 (N=32)
+
+[Epoch 80 Diagnostics]
+  Return: 40.3750 (EMA: 38.7188)
+  Temperature: 1.0045
+  Advantage: mean=12.1778, std=7.5805
+  Policy loss: 0.2211
+  Value loss:  205.6406
+  Total loss:  103.0252
+  Entropy/term: 1.6243
+  Steps: 29.0, m: 29.2
+
+[Timing Breakdown @ epoch 80]
+  Total epoch time: 13.832s
+  Tile embedding:   0.035s (0.2%)
+  Build batches:    3.547s (25.6%)
+  Model inference:  4.062s (29.4%)
+  Env step:         0.016s (0.1%)
+  Gradient update:  6.073s (43.9%)
+  Other/overhead:   0.100s (0.7%)
+  Per episode avg:  0.865s
+  Per step avg:     0.030s

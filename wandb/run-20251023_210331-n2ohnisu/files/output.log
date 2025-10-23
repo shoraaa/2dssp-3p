@@ -1,0 +1,489 @@
+
+[Precompute] Generating datasets...
+[Precompute] Complete!
+  Train dataset: 1024 instances in 0.48s (0.5ms/instance)
+  Val dataset:   32 instances in 0.01s (0.4ms/instance)
+  Total precompute time: 0.50s
+train:   0%|                                                                | 0/209 [00:00<?, ?it/s]/workspace/ttdat/2dssp-3p/data.py:32: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  x = torch.as_tensor(tiles_np, device=device, dtype=torch.long)           # (M,n,n)
+
+
+[Epoch 1 Diagnostics]
+  Return: -29.2500 (EMA: -29.2500)
+  Temperature: 1.4925
+  Advantage: mean=-6.8752, std=4.9079
+  Policy loss: -10.4294
+  Value loss:  2067.8025
+  Total loss:  1023.4492
+  Entropy/term: 2.2631
+  m: 33.2
+
+[Timing Breakdown @ epoch 1]
+  Total epoch time:  10.436s
+  Model inference:   0.736s (7.1%)
+  Gradient update:   1.768s (16.9%)
+  Overhead (rest):   7.932s (76.0%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.884s (8.5%)
+    → Rollout overhead: 7.000s (67.1%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.024s (0.2%)
+    → Loss computation: 0.023s (0.2%)
+  Per episode avg:   0.652s
+/workspace/ttdat/2dssp-3p/training.py:262: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  f"loss={float(loss):.3f} H={mean_entropy:.3f}"
+train:   1%|▏                | 2/209 [00:18<31:43,  9.19s/it, R0=-29.125 m=33 loss=1025.382 H=2.262]
+
+[Epoch 2 Diagnostics]
+  Return: -29.1250 (EMA: -29.2375)
+  Temperature: 1.4850
+  Advantage: mean=-6.7578, std=5.1044
+  Policy loss: -13.7684
+  Value loss:  2078.3464
+  Total loss:  1025.3822
+  Entropy/term: 2.2616
+  m: 33.1
+
+[Timing Breakdown @ epoch 2]
+  Total epoch time:  8.283s
+  Model inference:   0.371s (4.5%)
+  Gradient update:   1.140s (13.8%)
+  Overhead (rest):   6.772s (81.8%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.023s (0.3%)
+    → Rollout overhead: 6.710s (81.0%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.026s (0.3%)
+    → Loss computation: 0.012s (0.1%)
+  Per episode avg:   0.518s
+
+[Epoch 3 Diagnostics]
+  Return: -29.3125 (EMA: -29.2450)
+  Temperature: 1.4776
+  Advantage: mean=-6.9703, std=5.1601
+  Policy loss: -10.8285
+  Value loss:  2179.4792
+  Total loss:  1078.8887
+  Entropy/term: 2.2501
+  m: 33.3
+
+[Timing Breakdown @ epoch 3]
+  Total epoch time:  8.139s
+  Model inference:   0.308s (3.8%)
+  Gradient update:   1.141s (14.0%)
+  Overhead (rest):   6.690s (82.2%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.025s (0.3%)
+    → Rollout overhead: 6.616s (81.3%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.025s (0.3%)
+    → Loss computation: 0.023s (0.3%)
+  Per episode avg:   0.509s
+
+[Epoch 10 Diagnostics]
+  Return: -27.5000 (EMA: -28.4024)
+  Temperature: 1.4267
+  Advantage: mean=-6.7470, std=4.2662
+  Policy loss: -10.3814
+  Value loss:  1846.8140
+  Total loss:  913.0038
+  Entropy/term: 2.1862
+  m: 31.5
+
+[Timing Breakdown @ epoch 10]
+  Total epoch time:  7.677s
+  Model inference:   0.252s (3.3%)
+  Gradient update:   1.061s (13.8%)
+  Overhead (rest):   6.364s (82.9%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.014s (0.2%)
+    → Rollout overhead: 6.311s (82.2%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.022s (0.3%)
+    → Loss computation: 0.016s (0.2%)
+  Per episode avg:   0.480s
+
+[val @ epoch 10] m_mean=28.34 (N=32) time=20.6s
+  ✓ New best model saved! val_m=28.34 (previous best: 28.34)
+
+[Epoch 20 Diagnostics]
+  Return: -23.5000 (EMA: -26.1776)
+  Temperature: 1.3569
+  Advantage: mean=-5.7547, std=3.7871
+  Policy loss: -6.4769
+  Value loss:  1375.4207
+  Total loss:  681.2145
+  Entropy/term: 1.8861
+  m: 27.5
+
+[Timing Breakdown @ epoch 20]
+  Total epoch time:  7.890s
+  Model inference:   0.244s (3.1%)
+  Gradient update:   1.103s (14.0%)
+  Overhead (rest):   6.543s (82.9%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.020s (0.3%)
+    → Rollout overhead: 6.479s (82.1%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.024s (0.3%)
+    → Loss computation: 0.019s (0.2%)
+  Per episode avg:   0.493s
+
+[val @ epoch 20] m_mean=27.28 (N=32) time=17.4s
+  ✓ New best model saved! val_m=27.28 (previous best: 27.28)
+
+[Epoch 30 Diagnostics]
+  Return: -23.4375 (EMA: -24.4297)
+  Temperature: 1.2906
+  Advantage: mean=-5.8156, std=3.6193
+  Policy loss: -4.5338
+  Value loss:  1359.8612
+  Total loss:  675.3799
+  Entropy/term: 1.6917
+  m: 27.4
+
+[Timing Breakdown @ epoch 30]
+  Total epoch time:  7.606s
+  Model inference:   0.237s (3.1%)
+  Gradient update:   1.031s (13.6%)
+  Overhead (rest):   6.337s (83.3%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.030s (0.4%)
+    → Rollout overhead: 6.266s (82.4%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.023s (0.3%)
+    → Loss computation: 0.017s (0.2%)
+  Per episode avg:   0.475s
+
+[val @ epoch 30] m_mean=26.75 (N=32) time=14.2s
+  ✓ New best model saved! val_m=26.75 (previous best: 26.75)
+train:  23%|███▉             | 49/209 [07:34<20:40,  7.75s/it, R0=-22.875 m=27 loss=613.300 H=1.617]
+
+[Epoch 40 Diagnostics]
+  Return: -22.8750 (EMA: -23.5724)
+  Temperature: 1.2275
+  Advantage: mean=-5.5608, std=3.7008
+  Policy loss: -4.8332
+  Value loss:  1293.0950
+  Total loss:  641.6982
+  Entropy/term: 1.6056
+  m: 26.9
+
+[Timing Breakdown @ epoch 40]
+  Total epoch time:  7.627s
+  Model inference:   0.231s (3.0%)
+  Gradient update:   0.972s (12.7%)
+  Overhead (rest):   6.424s (84.2%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.028s (0.4%)
+    → Rollout overhead: 6.350s (83.3%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.026s (0.3%)
+    → Loss computation: 0.019s (0.3%)
+  Per episode avg:   0.477s
+
+[val @ epoch 40] m_mean=26.75 (N=32) time=14.2s
+
+[Epoch 50 Diagnostics]
+  Return: -22.5625 (EMA: -23.1029)
+  Temperature: 1.1675
+  Advantage: mean=-5.1328, std=3.7494
+  Policy loss: -4.0516
+  Value loss:  1170.8198
+  Total loss:  581.3423
+  Entropy/term: 1.6019
+  m: 26.6
+
+[Timing Breakdown @ epoch 50]
+  Total epoch time:  7.168s
+  Model inference:   0.245s (3.4%)
+  Gradient update:   1.012s (14.1%)
+  Overhead (rest):   5.911s (82.5%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.021s (0.3%)
+    → Rollout overhead: 5.842s (81.5%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.028s (0.4%)
+    → Loss computation: 0.019s (0.3%)
+  Per episode avg:   0.448s
+
+[val @ epoch 50] m_mean=26.72 (N=32) time=14.2s
+  ✓ New best model saved! val_m=26.72 (previous best: 26.72)
+
+[Epoch 60 Diagnostics]
+  Return: -23.2500 (EMA: -22.9797)
+  Temperature: 1.1104
+  Advantage: mean=-4.7803, std=4.0996
+  Policy loss: -2.1838
+  Value loss:  1149.0428
+  Total loss:  572.3235
+  Entropy/term: 1.4128
+  m: 27.2
+
+[Timing Breakdown @ epoch 60]
+  Total epoch time:  7.075s
+  Model inference:   0.227s (3.2%)
+  Gradient update:   1.084s (15.3%)
+  Overhead (rest):   5.763s (81.5%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.017s (0.2%)
+    → Rollout overhead: 5.690s (80.4%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.035s (0.5%)
+    → Loss computation: 0.020s (0.3%)
+  Per episode avg:   0.442s
+
+[val @ epoch 60] m_mean=26.25 (N=32) time=14.4s
+  ✓ New best model saved! val_m=26.25 (previous best: 26.25)
+
+[Epoch 70 Diagnostics]
+  Return: -23.5000 (EMA: -22.9260)
+  Temperature: 1.0561
+  Advantage: mean=-3.8963, std=4.3083
+  Policy loss: 7.8366
+  Value loss:  977.3774
+  Total loss:  496.5150
+  Entropy/term: 1.0292
+  m: 27.5
+
+[Timing Breakdown @ epoch 70]
+  Total epoch time:  7.248s
+  Model inference:   0.234s (3.2%)
+  Gradient update:   1.063s (14.7%)
+  Overhead (rest):   5.951s (82.1%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.022s (0.3%)
+    → Rollout overhead: 5.880s (81.1%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.024s (0.3%)
+    → Loss computation: 0.024s (0.3%)
+  Per episode avg:   0.453s
+
+[val @ epoch 70] m_mean=25.69 (N=32) time=13.8s
+  ✓ New best model saved! val_m=25.69 (previous best: 25.69)
+
+[Epoch 80 Diagnostics]
+  Return: -22.0000 (EMA: -22.5732)
+  Temperature: 1.0045
+  Advantage: mean=-1.2001, std=5.3161
+  Policy loss: -0.4198
+  Value loss:  859.5541
+  Total loss:  429.3530
+  Entropy/term: 0.4240
+  m: 26.0
+
+[Timing Breakdown @ epoch 80]
+  Total epoch time:  6.833s
+  Model inference:   0.238s (3.5%)
+  Gradient update:   1.026s (15.0%)
+  Overhead (rest):   5.568s (81.5%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.029s (0.4%)
+    → Rollout overhead: 5.492s (80.4%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.028s (0.4%)
+    → Loss computation: 0.017s (0.3%)
+  Per episode avg:   0.427s
+
+[val @ epoch 80] m_mean=26.03 (N=32) time=13.6s
+
+[Epoch 90 Diagnostics]
+  Return: -22.0625 (EMA: -22.1361)
+  Temperature: 0.9554
+  Advantage: mean=0.0221, std=5.7661
+  Policy loss: -0.3742
+  Value loss:  962.1311
+  Total loss:  480.6882
+  Entropy/term: 0.3095
+  m: 26.1
+
+[Timing Breakdown @ epoch 90]
+  Total epoch time:  6.057s
+  Model inference:   0.231s (3.8%)
+  Gradient update:   1.079s (17.8%)
+  Overhead (rest):   4.747s (78.4%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.019s (0.3%)
+    → Rollout overhead: 4.685s (77.3%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.025s (0.4%)
+    → Loss computation: 0.017s (0.3%)
+  Per episode avg:   0.379s
+
+[val @ epoch 90] m_mean=26.22 (N=32) time=14.1s
+
+[Epoch 100 Diagnostics]
+  Return: -22.5000 (EMA: -22.0852)
+  Temperature: 0.9087
+  Advantage: mean=-0.1576, std=5.4109
+  Policy loss: -2.4139
+  Value loss:  847.9338
+  Total loss:  421.5502
+  Entropy/term: 0.2711
+  m: 26.5
+
+[Timing Breakdown @ epoch 100]
+  Total epoch time:  7.127s
+  Model inference:   0.235s (3.3%)
+  Gradient update:   1.054s (14.8%)
+  Overhead (rest):   5.839s (81.9%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.015s (0.2%)
+    → Rollout overhead: 5.783s (81.1%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.023s (0.3%)
+    → Loss computation: 0.017s (0.2%)
+  Per episode avg:   0.445s
+
+[val @ epoch 100] m_mean=25.84 (N=32) time=14.0s
+
+[Epoch 110 Diagnostics]
+  Return: -22.0625 (EMA: -22.0711)
+  Temperature: 0.8642
+  Advantage: mean=0.0611, std=5.4126
+  Policy loss: -3.2547
+  Value loss:  847.8702
+  Total loss:  420.6780
+  Entropy/term: 0.2394
+  m: 26.1
+
+[Timing Breakdown @ epoch 110]
+  Total epoch time:  6.164s
+  Model inference:   0.228s (3.7%)
+  Gradient update:   1.052s (17.1%)
+  Overhead (rest):   4.883s (79.2%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.029s (0.5%)
+    → Rollout overhead: 4.810s (78.0%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.026s (0.4%)
+    → Loss computation: 0.017s (0.3%)
+  Per episode avg:   0.385s
+
+[val @ epoch 110] m_mean=26.47 (N=32) time=14.0s
+
+[Epoch 120 Diagnostics]
+  Return: -22.1250 (EMA: -22.2199)
+  Temperature: 0.8220
+  Advantage: mean=0.2579, std=5.3479
+  Policy loss: -2.8454
+  Value loss:  829.5342
+  Total loss:  411.9196
+  Entropy/term: 0.2115
+  m: 26.1
+
+[Timing Breakdown @ epoch 120]
+  Total epoch time:  6.689s
+  Model inference:   0.253s (3.8%)
+  Gradient update:   1.035s (15.5%)
+  Overhead (rest):   5.401s (80.8%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.021s (0.3%)
+    → Rollout overhead: 5.340s (79.8%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.022s (0.3%)
+    → Loss computation: 0.017s (0.3%)
+  Per episode avg:   0.418s
+
+[val @ epoch 120] m_mean=26.56 (N=32) time=14.1s
+
+[Epoch 130 Diagnostics]
+  Return: -22.2500 (EMA: -22.2166)
+  Temperature: 0.7818
+  Advantage: mean=-0.0880, std=5.1596
+  Policy loss: -1.6159
+  Value loss:  770.5938
+  Total loss:  383.6790
+  Entropy/term: 0.2070
+  m: 26.2
+
+[Timing Breakdown @ epoch 130]
+  Total epoch time:  6.267s
+  Model inference:   0.242s (3.9%)
+  Gradient update:   1.135s (18.1%)
+  Overhead (rest):   4.890s (78.0%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.017s (0.3%)
+    → Rollout overhead: 4.818s (76.9%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.033s (0.5%)
+    → Loss computation: 0.021s (0.3%)
+  Per episode avg:   0.392s
+
+[val @ epoch 130] m_mean=26.59 (N=32) time=13.6s
+
+[Epoch 140 Diagnostics]
+  Return: -22.0000 (EMA: -22.1873)
+  Temperature: 0.7436
+  Advantage: mean=0.1050, std=5.0355
+  Policy loss: -2.1966
+  Value loss:  734.0549
+  Total loss:  364.8288
+  Entropy/term: 0.2073
+  m: 26.0
+
+[Timing Breakdown @ epoch 140]
+  Total epoch time:  6.067s
+  Model inference:   0.237s (3.9%)
+  Gradient update:   1.009s (16.6%)
+  Overhead (rest):   4.821s (79.5%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.020s (0.3%)
+    → Rollout overhead: 4.754s (78.4%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.025s (0.4%)
+    → Loss computation: 0.020s (0.3%)
+  Per episode avg:   0.379s
+
+[val @ epoch 140] m_mean=26.66 (N=32) time=13.7s
+
+[Epoch 150 Diagnostics]
+  Return: -21.9375 (EMA: -22.1393)
+  Temperature: 0.7072
+  Advantage: mean=0.1331, std=5.0259
+  Policy loss: -3.8936
+  Value loss:  731.4670
+  Total loss:  361.8377
+  Entropy/term: 0.2181
+  m: 25.9
+
+[Timing Breakdown @ epoch 150]
+  Total epoch time:  6.344s
+  Model inference:   0.230s (3.6%)
+  Gradient update:   1.040s (16.4%)
+  Overhead (rest):   5.074s (80.0%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.018s (0.3%)
+    → Rollout overhead: 5.010s (79.0%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.024s (0.4%)
+    → Loss computation: 0.021s (0.3%)
+  Per episode avg:   0.396s
+
+[val @ epoch 150] m_mean=26.88 (N=32) time=13.8s
+
+[Epoch 160 Diagnostics]
+  Return: -22.0000 (EMA: -22.0638)
+  Temperature: 0.7000
+  Advantage: mean=0.2058, std=4.3456
+  Policy loss: -1.5856
+  Value loss:  547.6901
+  Total loss:  272.2573
+  Entropy/term: 0.2110
+  m: 26.0
+
+[Timing Breakdown @ epoch 160]
+  Total epoch time:  6.603s
+  Model inference:   0.231s (3.5%)
+  Gradient update:   1.101s (16.7%)
+  Overhead (rest):   5.271s (79.8%)
+    → Sampling:         0.000s (0.0%)
+    → Tile embeddings:  0.022s (0.3%)
+    → Rollout overhead: 5.194s (78.7%)
+    → Unpack results:   0.001s (0.0%)
+    → GAE computation:  0.032s (0.5%)
+    → Loss computation: 0.023s (0.3%)
+  Per episode avg:   0.413s
+
+[val @ epoch 160] m_mean=26.47 (N=32) time=13.8s
